@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Quiz App</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+
+  <!-- React Root -->
+  <div id="root"></div>
+
+  <!-- React Application -->
+  <script type="text/babel" src="script.js"></script>
+
+  <!-- ==========================================
+       📖 CODE EXPLANATION SECTION
+       (Added below the quiz for learning purposes)
+       ========================================== -->
+  <div id="explanation" className="fixed bottom-4 right-4 z-50">
+    <button onclick="document.getElementById('codeExplanation').classList.toggle('hidden')"
+      className="bg-white/20 backdrop-blur text-white px-4 py-2 rounded-full text-sm hover:bg-white/30 transition">
+      📖 View Code Explanation
+    </button>
+  </div>
+
+  <div id="codeExplanation" class="hidden fixed inset-0 bg-black/80 z-50 overflow-y-auto p-8">
+    <div class="max-w-4xl mx-auto bg-gray-900 rounded-2xl p-8 text-white">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-purple-400">📖 React Quiz Code Explanation</h2>
+        <button onclick="document.getElementById('codeExplanation').classList.add('hidden')"
+          class="text-white hover:text-red-400 text-2xl">✕</button>
+      </div>
+
+      <div class="space-y-6">
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-green-400 mb-3">1️⃣ QUIZ DATA ARRAY</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// Array of objects - each object is one question
+const quizData = [
+  {
+    question: "What is HTML?",        // The question text
+    options: ["A", "B", "C", "D"],    // 4 answer choices
+    answer: "Markup Language"         // Correct answer
+  }
+];</code></pre>
+          <p class="mt-3 text-gray-400">
+            <strong>💡 Why array of objects?</strong> Arrays store multiple questions in order.
+            Objects group related data (question + its answers) together.
+          </p>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-yellow-400 mb-3">2️⃣ IMPORTS FROM REACT</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+const { useState, useEffect, useCallback } = React;
+
+// useState: Manages component state (data that changes)
+// useEffect: Runs side effects (timers, API calls)
+// useCallback: Memoizes functions (prevents re-creation)</code></pre>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-blue-400 mb-3">3️⃣ STATE WITH useState</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// useState returns [currentValue, setterFunction]
+const [score, setScore] = useState(0);
+
+// score = current value (0 initially)
+// setScore = function to update score
+// Usage: setScore(score + 1) or setScore(prev => prev + 1)</code></pre>
+          <p class="mt-3 text-gray-400">
+            <strong>💡 Key Concept:</strong> When state changes, React automatically re-renders
+            the component with new values!
+          </p>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-pink-400 mb-3">4️⃣ useEffect FOR TIMER</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+useEffect(() => {
+  // Run this code when component mounts or dependencies change
+  const timer = setInterval(() => {
+    setTimeLeft(prev => prev - 1);  // Decrease timer
+  }, 1000);  // Every 1000ms (1 second)
+
+  // Cleanup: Run when component unmounts or effect re-runs
+  return () => clearInterval(timer);
+}, [dependencies]);  // Re-run when these change</code></pre>
+          <p class="mt-3 text-gray-400">
+            <strong>💡 Important:</strong> Always cleanup intervals in useEffect to prevent
+            memory leaks!
+          </p>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-orange-400 mb-3">5️⃣ CONDITIONAL RENDERING</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// Show different content based on condition
+{quizComplete ? (
+  &lt;ResultScreen /&gt;  // Show if quizComplete is true
+) : (
+  &lt;QuestionCard /&gt;  // Show if quizComplete is false
+)}
+
+// Another example with multiple conditions
+{showResult && (
+  &lt;FeedbackMessage /&gt;  // Only render if showResult is true
+)}</code></pre>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-cyan-400 mb-3">6️⃣ MAPPING OPTIONS</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// map() transforms array into JSX elements
+{options.map((option, index) => (
+  &lt;button key={index}&gt;
+    {option}
+  &lt;/button&gt;
+))}
+
+// key={index} helps React track which items changed
+// index is the position (0, 1, 2, 3...)</code></pre>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-red-400 mb-3">7️⃣ CLICK HANDLERS</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// Pass function as prop
+onAnswerSelect={handleAnswerSelect}
+
+// Call it when button clicked
+&lt;button onClick={() => onAnswerSelect(option)}&gt;
+
+// useCallback prevents function recreation on every render
+const handleAnswerSelect = useCallback((answer) => {
+  // Handle the answer click
+}, [dependencies]);</code></pre>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-purple-400 mb-3">8️⃣ TERNARY OPERATOR</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// Shorthand if-else
+condition ? valueIfTrue : valueIfFalse
+
+// Example: Dynamic button color
+btnClass = isCorrect 
+  ? "bg-green-500"    // If correct
+  : "bg-red-500";     // If wrong
+
+// Example: Dynamic text
+{timeLeft <= 5 ? "text-red-500" : "text-white"}</code></pre>
+        </section>
+
+        <section class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-indigo-400 mb-3">9️⃣ RENDERING THE APP</h3>
+          <pre class="bg-gray-950 p-4 rounded-lg text-sm overflow-x-auto"><code class="text-gray-300">
+// Create root and render
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(&lt;QuizApp /&gt;);
+
+// QuizApp component returns JSX
+// React converts JSX to HTML and displays it</code></pre>
+        </section>
+      </div>
+
+      <div class="mt-8 p-4 bg-purple-900/50 rounded-xl text-center">
+        <h3 class="text-xl font-bold text-purple-300 mb-2">🎓 Summary</h3>
+        <p class="text-gray-300">
+          This React quiz app uses <strong>useState</strong> for data,
+          <strong>useEffect</strong> for timers, <strong>conditional rendering</strong> for UI changes,
+          and <strong>props</strong> to pass data between components!
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
